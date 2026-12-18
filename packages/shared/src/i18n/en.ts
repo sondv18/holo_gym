@@ -576,7 +576,7 @@ export const EN: Record<string, string> = {
   'Vào lại trong ngày, không trừ thêm lượt.': 'Re-entry today; no extra visit used.',
   'Hội viên còn nợ {a}': 'Member owes {a}',
   'Hồ sơ': 'Profile',
-  'Đã vào {n} lần hôm nay.': 'Checked in {n} times today.',
+  'Đã vào {n} lần hôm nay.': 'Check-ins today: {n}.',
   'Vào lại': 'Re-enter',
   'Cho vào': 'Check in',
   'Không có gói dùng được, chưa cho vào.': 'No usable plan; entry not allowed.',
