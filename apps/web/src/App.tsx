@@ -11,6 +11,7 @@ import { Toasts } from './components/Toasts.tsx';
 import { LoginPage } from './pages/Login.tsx';
 import { useLive } from './lib/live.ts';
 import { SetupPage } from './pages/Setup.tsx';
+import { OnboardingProvider } from './onboarding/index.ts';
 
 const Dashboard = lazy(() => import('./pages/Dashboard.tsx'));
 const Schedule = lazy(() => import('./pages/Schedule.tsx'));
@@ -29,6 +30,7 @@ const Payroll = lazy(() => import('./pages/Payroll.tsx'));
 const Audit = lazy(() => import('./pages/Audit.tsx'));
 const PrintReceipt = lazy(() => import('./print/PrintReceipt.tsx'));
 const Settings = lazy(() => import('./pages/Settings.tsx'));
+const Guide = lazy(() => import('./onboarding/components.tsx'));
 
 type Boot = 'loading' | 'setup' | 'login' | 'ready' | 'offline';
 
@@ -102,16 +104,19 @@ export function App() {
   // Trang in: không menu
   if (loc.pathname.startsWith('/print/'))
     return (
-      <Suspense fallback={null}>
-        <Routes>
-          <Route path="/print/receipt/:id" element={<PrintReceipt />} />
-        </Routes>
-      </Suspense>
+      <OnboardingProvider>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/print/receipt/:id" element={<PrintReceipt />} />
+          </Routes>
+        </Suspense>
+      </OnboardingProvider>
     );
 
   const home = can('checkin') ? '/checkin' : can('schedule.view') && !can('member.view') ? '/schedule' : '/dashboard';
+  // Hướng dẫn / product tour (module độc lập, xem docs/onboarding.md)
   return (
-    <>
+    <OnboardingProvider>
       <Live />
       <Layout>
         <Suspense fallback={<Loading />}>
@@ -134,12 +139,13 @@ export function App() {
             <Route path="/payroll" element={<Payroll />} />
             <Route path="/audit" element={<Audit />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/guide" element={<Guide />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </Layout>
       <Toasts />
-    </>
+    </OnboardingProvider>
   );
 }
 

@@ -31,12 +31,12 @@ export default function Members() {
             <Button variant="outline" onClick={() => download('/members/export', 'hoi-vien.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
               {t('Xuất Excel')}
             </Button>
-            {can('member.manage') && <Button onClick={() => setForm(true)}>{t('+ Thêm hội viên')}</Button>}
+            {can('member.manage') && <Button data-tour="members-add" onClick={() => setForm(true)}>{t('+ Thêm hội viên')}</Button>}
           </div>
         }
       />
       {(expiring.data?.length ?? 0) > 0 && (
-        <Card title={t('Gói sắp hết hạn ({n})', { n: expiring.data!.length })} className="mb-4">
+        <Card tour="members-expiring" title={t('Gói sắp hết hạn ({n})', { n: expiring.data!.length })} className="mb-4">
           <div className="flex flex-wrap gap-2">
             {expiring.data!.map((m) => (
               <button key={m.id} type="button" onClick={() => nav(`/members/${m.memberId}`)} className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-left text-sm hover:border-amber-400">
@@ -50,7 +50,7 @@ export default function Members() {
           </div>
         </Card>
       )}
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div data-tour="members-filter" className="mb-3 flex flex-wrap gap-2">
         <Input className="w-72" placeholder={t('Tìm tên, mã, số điện thoại…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select className="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">{t('Mọi trạng thái')}</option>
@@ -66,7 +66,7 @@ export default function Members() {
       ) : list.data.length === 0 ? (
         <Empty title={t('Chưa có hội viên')}>{t('Thêm khách tiềm năng khi họ hỏi thông tin, rồi bán gói tập khi đăng ký.')}</Empty>
       ) : (
-        <Card>
+        <Card tour="members-list">
           <div className="divide-y divide-slate-100">
             {list.data.map((m) => (
               <button key={m.id} type="button" onClick={() => nav(`/members/${m.id}`)} className="flex w-full flex-wrap items-center gap-3 py-2 text-left hover:bg-slate-50">

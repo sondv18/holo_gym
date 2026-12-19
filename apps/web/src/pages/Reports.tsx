@@ -19,13 +19,13 @@ export function ReportSection() {
   const r = q.data;
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 print:hidden">
+      <div data-tour="reports-filter" className="mb-4 flex flex-wrap items-center justify-between gap-2 print:hidden">
         <PeriodPicker value={p} onChange={setP} />
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => window.print()}>
             <Printer size={16} /> {t('In')}
           </Button>
-          <Button variant="outline" onClick={() => void download(`/reports/export?from=${p.from}&to=${p.to}`, 'bao-cao.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
+          <Button data-tour="reports-export" variant="outline" onClick={() => void download(`/reports/export?from=${p.from}&to=${p.to}`, 'bao-cao.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
             <Download size={16} /> {t('Excel')}
           </Button>
         </div>
@@ -37,7 +37,7 @@ export function ReportSection() {
         <Loading />
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div data-tour="reports-stats" className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <Tile label={t('Đã thu')} value={fmtVnd(r.collected - r.refunded + r.sales.total)} sub={t('gồm bán kèm {n}', { n: fmtVnd(r.sales.total) })} strong />
             <Tile label={t('Hội viên đang tập')} value={fmtNum(r.activeMembers)} sub={t('{n} hội viên mới', { n: r.newMembers })} />
             <Tile label={t('Lượt check-in')} value={fmtNum(r.checkins.total)} sub={t('{n} hội viên khác nhau', { n: r.checkins.members })} />

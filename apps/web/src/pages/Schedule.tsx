@@ -46,7 +46,7 @@ export default function Schedule() {
         title={t('Lịch tập')}
         subtitle={`${fmtDate(from)} – ${fmtDate(to)}`}
         actions={
-          <div className="flex items-center gap-1">
+          <div data-tour="schedule-week" className="flex items-center gap-1">
             <Button variant="outline" size="sm" onClick={() => setFrom(addDays(from, -7))} aria-label={t('Tuần trước')}>
               <ChevronLeft size={16} />
             </Button>
@@ -59,7 +59,7 @@ export default function Schedule() {
           </div>
         }
       />
-      <div className="mb-3 flex flex-wrap items-center gap-3">
+      <div data-tour="schedule-filter" className="mb-3 flex flex-wrap items-center gap-3">
         {manage && (
           <Select className="w-52" value={trainerId} onChange={(e) => setTrainerId(e.target.value)}>
             <option value="">{t('Mọi huấn luyện viên')}</option>
@@ -82,7 +82,7 @@ export default function Schedule() {
       {!sessions.data || !pts.data ? (
         <Loading />
       ) : (
-        <div className="grid gap-2 md:grid-cols-7">
+        <div data-tour="schedule-grid" className="grid gap-2 md:grid-cols-7">
           {days.map((d) => {
             const list = itemsOf(d);
             return (
@@ -95,6 +95,7 @@ export default function Schedule() {
                     it.kind === 'class' ? (
                       <button
                         key={it.s.id}
+                        data-tour="schedule-session"
                         type="button"
                         onClick={() => setOpen(it.s.id)}
                         className={cx(

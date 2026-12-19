@@ -23,8 +23,8 @@ export default function Classes() {
   const rows = list.data.filter((c) => (status === 'all' || c.status === status) && (!needle || `${c.code} ${c.name} ${c.style} ${c.coachName ?? ''}`.toLowerCase().includes(needle)));
   return (
     <div>
-      <PageHeader title={t('Lớp nhóm')} actions={can('class.manage') && <Button onClick={() => setForm(true)}>{t('+ Mở lớp mới')}</Button>} />
-      <div className="mb-3 flex flex-wrap gap-2">
+      <PageHeader title={t('Lớp nhóm')} actions={can('class.manage') && <Button data-tour="classes-new" onClick={() => setForm(true)}>{t('+ Mở lớp mới')}</Button>} />
+      <div data-tour="classes-filter" className="mb-3 flex flex-wrap gap-2">
         <Input className="w-60" placeholder={t('Tìm mã lớp, tên, bộ môn, HLV…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select className="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
           {Object.entries(CLASS_STATUS_LABELS).map(([k, v]) => (
@@ -38,7 +38,7 @@ export default function Classes() {
       {rows.length === 0 ? (
         <Empty title={t('Chưa có lớp nào')}>{t('Mở lớp nhóm, đặt lịch hằng tuần rồi sinh lịch để hội viên đặt chỗ.')}</Empty>
       ) : (
-        <Card>
+        <Card tour="classes-list">
           <div className="divide-y divide-slate-100">
             {rows.map((c) => (
               <button key={c.id} type="button" onClick={() => nav(`/classes/${c.id}`)} className="flex w-full flex-wrap items-center gap-3 py-2 text-left hover:bg-slate-50">

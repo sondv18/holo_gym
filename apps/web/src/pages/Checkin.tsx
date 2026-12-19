@@ -67,7 +67,7 @@ export default function Checkin() {
       <PageHeader title={t('Check-in')} subtitle={t('Quét thẻ hội viên hoặc tìm theo tên, số điện thoại')} />
       <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
         <div className="space-y-4">
-          <Card>
+          <Card tour="checkin-search">
             <form
               className="flex gap-2"
               onSubmit={(ev) => {
@@ -182,7 +182,7 @@ export default function Checkin() {
           )}
         </div>
 
-        <Card title={t('Lượt vào hôm nay ({n})', { n: today.data?.filter((c) => c.status === 'ok').length ?? 0 })}>
+        <Card tour="checkin-today" title={t('Lượt vào hôm nay ({n})', { n: today.data?.filter((c) => c.status === 'ok').length ?? 0 })}>
           {!today.data ? (
             <Loading />
           ) : today.data.length === 0 ? (

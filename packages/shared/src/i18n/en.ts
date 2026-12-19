@@ -940,4 +940,7 @@ export const EN: Record<string, string> = {
   '{what} không tồn tại': '{what} does not exist',
   'Bản ghi': 'Record',
   'Launcher token không hợp lệ': 'Invalid launcher token',
+
+  // Module Hướng dẫn
+  'Hướng dẫn': 'Guide',
 };

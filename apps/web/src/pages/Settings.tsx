@@ -11,6 +11,7 @@ import { Appearance } from '../components/Appearance.tsx';
 import { LegalSummary } from '../components/Terms.tsx';
 import { fmtDateTime, fmtNum } from '../lib/format.ts';
 import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs } from '../components/ui.tsx';
+import { OnboardingSettingsCard } from '../onboarding/index.ts';
 
 type Tab = 'shop' | 'backup' | 'appearance' | 'account';
 const ALIAS: Record<string, Tab> = { about: 'account' };
@@ -37,7 +38,10 @@ export default function Settings() {
       {tab === 'appearance' && <Appearance />}
       {tab === 'account' && (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <Account />
+          <div className="space-y-4">
+            <Account />
+            <OnboardingSettingsCard />
+          </div>
           <Card title={t('Điều khoản sử dụng và miễn trừ trách nhiệm')}>
             <LegalSummary />
           </Card>
@@ -91,12 +95,12 @@ function Shop() {
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-slate-500">{t('Hiện trên giao diện và phiếu thu in ra.')}</p>
-        <Button onClick={save} loading={busy} disabled={!dirty}>
+        <Button data-tour="settings-save" onClick={save} loading={busy} disabled={!dirty}>
           {dirty ? t('Lưu thay đổi') : t('Đã lưu')}
         </Button>
       </div>
       <div className="grid items-start gap-4 xl:grid-cols-2">
-        <Card title={t('Thông tin phòng tập')}>
+        <Card tour="settings-shop" title={t('Thông tin phòng tập')}>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t('Tên phòng tập')} className="sm:col-span-2">
               <Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
@@ -112,7 +116,7 @@ function Shop() {
             </Field>
           </div>
         </Card>
-        <Card title={t('Chính sách phòng tập')}>
+        <Card tour="settings-policy" title={t('Chính sách phòng tập')}>
           <div className="space-y-3">
             {rule('blockDebtCheckin', t('Chặn check-in khi hội viên còn nợ'), t('Bật: hội viên còn nợ tiền không check-in được cho tới khi thanh toán. Tắt: chỉ cảnh báo ở quầy.'))}
             {rule('noShowCountsVisit', t('Đặt lớp rồi vắng không báo vẫn trừ lượt'), t('Áp dụng cho gói theo số buổi. Hủy chỗ đúng hạn thì không trừ.'))}
@@ -140,7 +144,7 @@ function Shop() {
             </Field>
           </div>
         </Card>
-        <Card title={t('Tài khoản nhận chuyển khoản')}>
+        <Card tour="settings-bank" title={t('Tài khoản nhận chuyển khoản')}>
           <p className="mb-3 text-sm text-slate-500">{t('Khi thu tiền bằng chuyển khoản, màn thu tiền hiện mã VietQR đúng số tiền. Mã tạo ngay trên máy, không cần mạng.')}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t('Ngân hàng')}>
