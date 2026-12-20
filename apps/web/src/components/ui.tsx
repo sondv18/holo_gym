@@ -60,7 +60,7 @@ export function Select({ className, children, ...rest }: SelectHTMLAttributes<HT
   );
 }
 
-/** Ô chọn giờ 24h (giờ + phút), giá trị "HH:MM". Không dùng <input type="time"> vì có máy hiện kiểu 12 giờ (SA / CH). */
+/** Ô chọn giờ 24h (giờ + phút), giá trị "HH:MM". Không dùng ô input kiểu time vì có máy hiện kiểu 12 giờ (SA / CH). */
 export function TimeInput({ value, onChange, step = 5, disabled, className }: { value: string; onChange: (v: string) => void; step?: number; disabled?: boolean; className?: string }) {
   const { h, m } = splitHHMM(value);
   return (
