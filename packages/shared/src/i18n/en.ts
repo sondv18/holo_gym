@@ -109,7 +109,7 @@ export const EN: Record<string, string> = {
   'Số điện thoại': 'Phone',
   'Quản lý': 'Manager',
 
-  // Giai đoạn 1: xoay tua, phiếu
+  // Chung: mã QR, hoa hồng, tiền
   'Mã QR': 'QR code',
   'Hoa hồng': 'Commission',
   'Nhóm': 'Group',

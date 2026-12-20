@@ -32,7 +32,7 @@ export function setup(ctx: AppContext, input: z.infer<typeof SetupInput>): void 
       now,
       now,
     );
-    // Trung tâm luôn có ít nhất một chi nhánh (docs/02-dac-ta.md mục 2)
+    // Phòng tập luôn có ít nhất một chi nhánh (docs/02-dac-ta.md mục 2)
     if (!ctx.db.get('SELECT 1 FROM branches LIMIT 1')) ctx.db.run('INSERT INTO branches(id, name, address, active, created_at) VALUES (?,?,?,1,?)', uuidv7(), 'Cơ sở chính', '', now);
     ctx.audit({ userId: id, username: input.username, fullName: input.fullName, role: 'owner', sessionId: '', branchId: null, staffId: null }, 'setup', 'user', id);
   });

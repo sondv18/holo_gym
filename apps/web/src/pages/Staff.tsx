@@ -88,7 +88,7 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
   const owner = u?.role === 'owner';
   const [name, setName] = useState(s?.name ?? u?.fullName ?? '');
   const [phone, setPhone] = useState(s?.phone ?? '');
-  const [isTeacher, setIsTeacher] = useState(s ? s.isTrainer : !u);
+  const [isCoach, setIsCoach] = useState(s ? s.isTrainer : !u);
   const [ptRate, setPtRate] = useState(s?.ptRate ?? 0);
   const [classRate, setClassRate] = useState(s?.classRate ?? 0);
   const [salePercent, setSalePercent] = useState(s?.salePercent ?? 0);
@@ -122,8 +122,8 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
         userId = r.id;
       }
       // Mọi nhân sự đều có hồ sơ (SĐT, lương cứng, hoa hồng); HLV có thêm đơn giá lớp, PT
-      if (!owner || isTeacher || s) {
-        const body = { name, phone, userId, sort: s?.sort ?? 0, active: working, isTrainer: isTeacher, ptRate, classRate, salePercent };
+      if (!owner || isCoach || s) {
+        const body = { name, phone, userId, sort: s?.sort ?? 0, active: working, isTrainer: isCoach, ptRate, classRate, salePercent };
         const r = s ? await api.put<StaffDto>(`/staff/${s.id}`, body) : await api.post<StaffDto>('/staff', body);
         if (canPay && working && payChanged) await api.put(`/staff/${r.id}/salary`, { amount: pay, from: payFrom });
       }
@@ -160,14 +160,14 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
           <Field label={t('Tên')}>
             <Input value={name} onChange={(e) => setName(e.target.value)} autoFocus />
           </Field>
-          {(!owner || isTeacher || s) && (
+          {(!owner || isCoach || s) && (
             <Field label={t('Số điện thoại')}>
               <Input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
             </Field>
           )}
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <label className="flex items-center gap-2">
-              <input type="checkbox" checked={isTeacher} onChange={(e) => setIsTeacher(e.target.checked)} /> {t('Là huấn luyện viên (dạy lớp nhóm, PT)')}
+              <input type="checkbox" checked={isCoach} onChange={(e) => setIsCoach(e.target.checked)} /> {t('Là huấn luyện viên (dạy lớp nhóm, PT)')}
             </label>
             {!owner && (
               <label className="flex items-center gap-2">
@@ -178,7 +178,7 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
 
           {canPay && (
             <div className="grid gap-3 rounded-lg border border-slate-200 p-3 sm:grid-cols-3">
-              {isTeacher && (
+              {isCoach && (
                 <>
                   <Field label={t('Mỗi buổi lớp nhóm (đồng)')}>
                     <Input type="number" min={0} step={10000} value={classRate || ''} onChange={(e) => setClassRate(Math.max(0, Number(e.target.value) || 0))} />
