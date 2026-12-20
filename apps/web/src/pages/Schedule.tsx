@@ -95,7 +95,6 @@ export default function Schedule() {
                     it.kind === 'class' ? (
                       <button
                         key={it.s.id}
-                        data-tour="schedule-session"
                         type="button"
                         onClick={() => setOpen(it.s.id)}
                         className={cx(

@@ -33,11 +33,13 @@ export function ReportSection() {
       <div className="mb-3 hidden text-sm print:block">
         {p.from} → {p.to}
       </div>
+      {/* Khung data-tour có ngay từ lúc vào màn (dữ liệu chưa về) để hướng dẫn không bỏ bước */}
+      <div data-tour="reports-stats">
       {!r ? (
         <Loading />
       ) : (
         <div className="space-y-4">
-          <div data-tour="reports-stats" className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <Tile label={t('Đã thu')} value={fmtVnd(r.collected - r.refunded + r.sales.total)} sub={t('gồm bán kèm {n}', { n: fmtVnd(r.sales.total) })} strong />
             <Tile label={t('Hội viên đang tập')} value={fmtNum(r.activeMembers)} sub={t('{n} hội viên mới', { n: r.newMembers })} />
             <Tile label={t('Lượt check-in')} value={fmtNum(r.checkins.total)} sub={t('{n} hội viên khác nhau', { n: r.checkins.members })} />
@@ -141,6 +143,7 @@ export function ReportSection() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

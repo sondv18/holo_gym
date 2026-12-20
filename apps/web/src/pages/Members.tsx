@@ -36,7 +36,7 @@ export default function Members() {
         }
       />
       {(expiring.data?.length ?? 0) > 0 && (
-        <Card tour="members-expiring" title={t('Gói sắp hết hạn ({n})', { n: expiring.data!.length })} className="mb-4">
+        <Card title={t('Gói sắp hết hạn ({n})', { n: expiring.data!.length })} className="mb-4">
           <div className="flex flex-wrap gap-2">
             {expiring.data!.map((m) => (
               <button key={m.id} type="button" onClick={() => nav(`/members/${m.memberId}`)} className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-left text-sm hover:border-amber-400">
@@ -61,12 +61,14 @@ export default function Members() {
           ))}
         </Select>
       </div>
+      {/* Khung data-tour có ngay từ lúc vào màn (dữ liệu chưa về) để hướng dẫn không bỏ bước */}
+      <div data-tour="members-list">
       {!list.data ? (
         <Loading />
       ) : list.data.length === 0 ? (
         <Empty title={t('Chưa có hội viên')}>{t('Thêm khách tiềm năng khi họ hỏi thông tin, rồi bán gói tập khi đăng ký.')}</Empty>
       ) : (
-        <Card tour="members-list">
+        <Card>
           <div className="divide-y divide-slate-100">
             {list.data.map((m) => (
               <button key={m.id} type="button" onClick={() => nav(`/members/${m.id}`)} className="flex w-full flex-wrap items-center gap-3 py-2 text-left hover:bg-slate-50">
@@ -88,6 +90,7 @@ export default function Members() {
           </div>
         </Card>
       )}
+      </div>
       {form && <MemberForm m={null} onClose={() => setForm(false)} onSaved={(m) => nav(`/members/${m.id}`)} />}
     </div>
   );

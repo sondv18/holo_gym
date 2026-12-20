@@ -113,10 +113,9 @@ const en: Record<string, string> = {
   'Hồ sơ hội viên, thẻ, gói đang dùng, gói sắp hết hạn.': 'Member profiles, cards, active plans, plans about to expire.',
   'Thêm hội viên': 'Add a member',
   'Nhập tên, số điện thoại, ngày sinh. Mỗi hội viên có mã thẻ để quét khi check-in.': 'Enter name, phone and date of birth. Each member gets a card code to scan at check-in.',
-  'Gói sắp hết hạn': 'Plans about to expire',
-  'Hội viên có gói sắp hết hạn hiện ở đây để gọi nhắc gia hạn.': 'Members whose plans are about to expire are listed here so you can remind them to renew.',
   'Tìm hội viên': 'Find a member',
-  'Tìm theo tên, mã thẻ hoặc số điện thoại; lọc theo trạng thái.': 'Search by name, card code or phone; filter by status.',
+  'Tìm theo tên, mã thẻ hoặc số điện thoại; lọc theo trạng thái. Hội viên có gói sắp hết hạn hiện ở khung phía trên để gọi nhắc gia hạn.':
+    'Search by name, card code or phone; filter by status. Members whose plans are about to expire are shown in the box above so you can remind them to renew.',
   'Hồ sơ hội viên': 'Member profile',
   'Bấm vào một hội viên để bán / gia hạn gói, bảo lưu, chuyển nhượng, nâng gói, hẹn PT, xem lượt vào và công nợ.':
     'Click a member to sell / renew a plan, freeze, transfer, upgrade, book PT, and see visits and balance.',
@@ -138,11 +137,9 @@ const en: Record<string, string> = {
   'Xem tuần trước, tuần sau hoặc quay về tuần này. Ngày hôm nay có viền màu.': 'See the previous or next week, or jump back to this week. Today is outlined.',
   'Lọc theo huấn luyện viên, phòng': 'Filter by trainer or room',
   'Xem lịch của một huấn luyện viên hoặc một phòng. Huấn luyện viên chỉ thấy lịch của mình.': 'See the schedule of one trainer or one room. Trainers only see their own.',
-  'Điểm danh một buổi': 'Take attendance',
-  'Bấm vào buổi lớp: đánh dấu hội viên có mặt / vắng. Buổi PT: xác nhận đã tập để trừ buổi của gói PT và tính tiền công.':
-    'Click a class session to mark members present / absent. For PT, confirm the session to deduct it from the PT package and count trainer pay.',
   'Lịch trong tuần': 'This week',
-  'Buổi xanh lá đã điểm danh, buổi màu chủ đạo chưa diễn ra, buổi đỏ đã hủy.': 'Green sessions are marked, accent-coloured ones are upcoming, red ones are cancelled.',
+  'Buổi xanh lá đã điểm danh, buổi màu chủ đạo chưa diễn ra, buổi đỏ đã hủy. Bấm vào buổi lớp để đánh dấu hội viên có mặt / vắng; buổi PT thì xác nhận đã tập để trừ buổi của gói PT và tính tiền công.':
+    'Green sessions are marked, accent-coloured ones are upcoming, red ones are cancelled. Click a class session to mark members present / absent; for PT, confirm the session to deduct it from the PT package and count trainer pay.',
   // Tour: Thu tiền
   'Thu tiền và gia hạn': 'Payments and renewals',
   'Thu tiền': 'Payments',

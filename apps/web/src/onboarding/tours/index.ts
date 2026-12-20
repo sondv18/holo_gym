@@ -191,18 +191,10 @@ const members: TourDef = {
       side: 'bottom',
     },
     {
-      target: 'members-expiring',
-      route: '/members',
-      optional: true,
-      title: 'Gói sắp hết hạn',
-      body: 'Hội viên có gói sắp hết hạn hiện ở đây để gọi nhắc gia hạn.',
-      side: 'bottom',
-    },
-    {
       target: 'members-filter',
       route: '/members',
       title: 'Tìm hội viên',
-      body: 'Tìm theo tên, mã thẻ hoặc số điện thoại; lọc theo trạng thái.',
+      body: 'Tìm theo tên, mã thẻ hoặc số điện thoại; lọc theo trạng thái. Hội viên có gói sắp hết hạn hiện ở khung phía trên để gọi nhắc gia hạn.',
       side: 'bottom',
     },
     {
@@ -263,16 +255,9 @@ const schedule: TourDef = {
       side: 'bottom',
     },
     {
-      target: 'schedule-session',
-      optional: true,
-      title: 'Điểm danh một buổi',
-      body: 'Bấm vào buổi lớp: đánh dấu hội viên có mặt / vắng. Buổi PT: xác nhận đã tập để trừ buổi của gói PT và tính tiền công.',
-      side: 'right',
-    },
-    {
       target: 'schedule-grid',
       title: 'Lịch trong tuần',
-      body: 'Buổi xanh lá đã điểm danh, buổi màu chủ đạo chưa diễn ra, buổi đỏ đã hủy.',
+      body: 'Buổi xanh lá đã điểm danh, buổi màu chủ đạo chưa diễn ra, buổi đỏ đã hủy. Bấm vào buổi lớp để đánh dấu hội viên có mặt / vắng; buổi PT thì xác nhận đã tập để trừ buổi của gói PT và tính tiền công.',
       side: 'top',
     },
   ],
