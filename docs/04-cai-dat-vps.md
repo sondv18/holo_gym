@@ -44,7 +44,7 @@ Mở `https://<tên miền>`, nhập mã khởi tạo, tạo tài khoản chủ.
 |---|---|
 | `GY_DOMAIN` | Tên miền truy cập |
 | `GY_SECRET` | Khóa mã hóa thông tin nhạy cảm |
-| `GY_VERSION` | `latest`, hoặc ghim phiên bản như `0.2` / `0.2.1` |
+| `GY_VERSION` | `latest`, hoặc ghim phiên bản như `0.1` / `0.1.1` |
 | `GY_BACKUP_KEEP` | Số bản sao lưu hằng ngày giữ lại (mặc định 14) |
 
 Sửa xong chạy `docker compose up -d` để áp dụng.

@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Gym - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.2.1 /DSRCDIR=..\release\GymHoloAI /DOUTFILE=..\release\GymHoloAI-0.2.1-Setup.exe GymHoloAI.nsi
+; Build: makensis /DVERSION=0.1.1 /DSRCDIR=..\release\GymHoloAI /DOUTFILE=..\release\GymHoloAI-0.1.1-Setup.exe GymHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
