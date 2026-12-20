@@ -151,7 +151,11 @@ Kịch bản e2e báo lỗi (thoát mã 1) nếu phần tử `data-tour` của m
 (trừ bước `optional`), nếu tour không hiện popover, hoặc còn lớp phủ sau bước cuối. Với hành trình, nó báo lỗi
 nếu thứ tự màn khác `journeySegments` theo quyền, số "Màn x/y" sai, bộ đếm bước vượt tổng, "Trước" ở đầu màn 2
 không về cuối màn 1, "Bỏ qua" không dừng, "Tiếp tục từ chỗ dừng" mở sai bước, hoặc ❓ > "Từ màn này đến hết" ở màn
-giữa không đi đúng tới hết. Kịch bản chỉ đọc, không ghi dữ liệu. Nên chạy trên dữ liệu mẫu
+giữa không đi đúng tới hết. Mỗi tour còn được chạy lại khi API chậm 1,5 giây (bấm hướng dẫn lúc màn đang tải):
+số bước và tổng "Bước x/y" phải như khi chạy bình thường. Vì vậy khung `data-tour` của bước có điều kiện phải có
+ngay từ lúc vào màn (bọc ra ngoài nhánh đang tải), và không trỏ vào phần tử chỉ có khi có dữ liệu (vd. một buổi
+cụ thể trên lịch). Trình duyệt chạy với `--lang=vi-VN`, `locale: 'vi-VN'`, `timezoneId: 'Asia/Ho_Chi_Minh'`.
+Kịch bản chỉ đọc, không ghi dữ liệu. Nên chạy trên dữ liệu mẫu
 (`node scripts/seed-demo.mjs`) để có gói tập, lớp nhóm, hội viên, gói sắp hết hạn, buổi lớp cho các bước có điều kiện.
 
 ## Chép sang app HOLO khác
