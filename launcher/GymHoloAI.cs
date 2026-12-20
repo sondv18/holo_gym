@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("HOLO Gym")]
 [assembly: AssemblyProduct("HOLO Gym")]
-[assembly: AssemblyDescription("Quan ly quan cat toc - GPL-3.0-or-later")]
+[assembly: AssemblyDescription("Quan ly phong gym, yoga, fitness - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Gym contributors - GPL-3.0-or-later")]
 
 namespace GymHoloAI
