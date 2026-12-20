@@ -108,6 +108,8 @@ export const EN: Record<string, string> = {
   'Địa chỉ': 'Address',
   'Số điện thoại': 'Phone',
   'Quản lý': 'Manager',
+  'Giờ': 'Hour',
+  'Phút': 'Minute',
 
   // Chung: mã QR, hoa hồng, tiền
   'Mã QR': 'QR code',
