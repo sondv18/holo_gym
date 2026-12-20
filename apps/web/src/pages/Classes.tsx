@@ -18,9 +18,8 @@ export default function Classes() {
   const [q, setQ] = useState('');
   const [form, setForm] = useState(false);
   const list = useQuery({ queryKey: ['classes'], queryFn: () => api.get<ClassDto[]>('/classes') });
-  if (!list.data) return <Loading />;
   const needle = q.trim().toLowerCase();
-  const rows = list.data.filter((c) => (status === 'all' || c.status === status) && (!needle || `${c.code} ${c.name} ${c.style} ${c.coachName ?? ''}`.toLowerCase().includes(needle)));
+  const rows = (list.data ?? []).filter((c) => (status === 'all' || c.status === status) && (!needle || `${c.code} ${c.name} ${c.style} ${c.coachName ?? ''}`.toLowerCase().includes(needle)));
   return (
     <div>
       <PageHeader title={t('Lớp nhóm')} actions={can('class.manage') && <Button data-tour="classes-new" onClick={() => setForm(true)}>{t('+ Mở lớp mới')}</Button>} />
@@ -35,10 +34,14 @@ export default function Classes() {
           <option value="all">{t('Tất cả')}</option>
         </Select>
       </div>
-      {rows.length === 0 ? (
+      {/* Khung data-tour có ngay từ lúc vào màn (dữ liệu chưa về) để hướng dẫn không bỏ bước */}
+      <div data-tour="classes-list">
+      {!list.data ? (
+        <Loading />
+      ) : rows.length === 0 ? (
         <Empty title={t('Chưa có lớp nào')}>{t('Mở lớp nhóm, đặt lịch hằng tuần rồi sinh lịch để hội viên đặt chỗ.')}</Empty>
       ) : (
-        <Card tour="classes-list">
+        <Card>
           <div className="divide-y divide-slate-100">
             {rows.map((c) => (
               <button key={c.id} type="button" onClick={() => nav(`/classes/${c.id}`)} className="flex w-full flex-wrap items-center gap-3 py-2 text-left hover:bg-slate-50">
@@ -65,6 +68,7 @@ export default function Classes() {
           </div>
         </Card>
       )}
+      </div>
       {form && <ClassForm c={null} onClose={() => setForm(false)} onSaved={(c) => nav(`/classes/${c.id}`)} />}
     </div>
   );
