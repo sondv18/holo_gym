@@ -26,12 +26,14 @@ export default function Lockers() {
       <PageHeader
         title={t('Tủ đồ')}
         subtitle={t('{a}/{b} tủ đang cho thuê', { a: busyCount, b: list.data.length })}
-        actions={can('catalog.manage') && <Button onClick={() => setEdit('new')}>{t('+ Thêm tủ')}</Button>}
+        actions={can('catalog.manage') && <Button data-tour="lockers-add" onClick={() => setEdit('new')}>{t('+ Thêm tủ')}</Button>}
       />
       {list.data.length === 0 ? (
-        <Empty title={t('Chưa có tủ đồ')}>{t('Thêm tủ theo số in trên cửa tủ để cho hội viên thuê.')}</Empty>
+        <div data-tour="lockers-grid">
+          <Empty title={t('Chưa có tủ đồ')}>{t('Thêm tủ theo số in trên cửa tủ để cho hội viên thuê.')}</Empty>
+        </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+        <div data-tour="lockers-grid" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
           {list.data.map((l) => {
             const r = l.rental;
             const late = r && r.until < today;
@@ -54,7 +56,7 @@ export default function Lockers() {
                     <div className={cx('text-xs', late ? 'font-semibold text-red-700' : 'text-slate-600')}>{t('Đến {d}', { d: fmtDate(r.until) })}</div>
                     {r.deposit > 0 && <div className="text-xs text-slate-500">{t('Cọc {a}', { a: fmtVnd(r.deposit) })}</div>}
                     {can('locker.manage') && (
-                      <Button size="xs" variant="outline" className="mt-2 w-full" onClick={() => setRet(l)}>
+                      <Button data-tour="lockers-return" size="xs" variant="outline" className="mt-2 w-full" onClick={() => setRet(l)}>
                         {t('Trả tủ')}
                       </Button>
                     )}
@@ -65,7 +67,7 @@ export default function Lockers() {
                       {t('Trống')}
                     </Badge>
                     {can('locker.manage') && (
-                      <Button size="xs" className="mt-2 w-full" onClick={() => setRent(l)}>
+                      <Button data-tour="lockers-rent" size="xs" className="mt-2 w-full" onClick={() => setRent(l)}>
                         {t('Cho thuê')}
                       </Button>
                     )}

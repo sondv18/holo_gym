@@ -21,6 +21,7 @@ export default function Shop() {
     <div>
       <PageHeader title={t('Bán kèm')} />
       <Tabs
+        tour="shop-tabs"
         value={tab}
         onChange={setTab}
         items={[
@@ -63,7 +64,7 @@ function Pos({ products }: { products: ProductDto[] }) {
   };
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
-      <div>
+      <div data-tour="shop-products">
         <div className="mb-3 flex flex-wrap gap-1">
           <Button size="sm" variant={cat === '' ? 'primary' : 'outline'} onClick={() => setCat('')}>
             {t('Tất cả')}
@@ -95,7 +96,7 @@ function Pos({ products }: { products: ProductDto[] }) {
           </div>
         )}
       </div>
-      <Card title={t('Đơn hàng')}>
+      <Card tour="shop-cart" title={t('Đơn hàng')}>
         <div className="space-y-2">
           {items.map(([id, q]) => {
             const p = products.find((x) => x.id === id)!;

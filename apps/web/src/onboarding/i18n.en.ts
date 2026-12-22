@@ -151,6 +151,67 @@ const en: Record<string, string> = {
     'Find a member and see the total owed. Sell / renew plans and take payment on the member profile or right at Check-in: cash, VietQR transfer or card, 58/80 mm receipts.',
   'Xuất Excel': 'Export to Excel',
   'Tải danh sách công nợ về máy để gọi nhắc hội viên hoặc gửi kế toán.': 'Download the balance list to call members or send to your accountant.',
+  // Tour: Tủ đồ
+  'Tủ đồ': 'Lockers',
+  'Cho hội viên thuê tủ theo kỳ, thu phí thuê và cọc, trả tủ hoàn hoặc giữ cọc.':
+    'Rent lockers to members for a period, charge rent and deposit, refund or keep the deposit on return.',
+  'Sơ đồ tủ': 'Locker map',
+  'Mỗi ô là một tủ: viền xanh lá là tủ trống, xanh dương đang cho thuê (tên hội viên, hạn thuê, tiền cọc), đỏ là đã quá hạn chưa trả.':
+    'Each tile is a locker: green border is free, blue is rented (member, end date, deposit), red is overdue and not returned.',
+  'Thêm tủ': 'Add a locker',
+  'Thêm tủ theo số in trên cửa tủ và chi nhánh. Tủ hỏng thì sửa và tắt Đang dùng.':
+    'Add lockers by the number on the door and branch. For a broken locker, edit it and turn off In use.',
+  'Cho thuê tủ': 'Rent a locker',
+  'Chọn hội viên, từ ngày đến ngày, phí thuê và tiền cọc. Phí và cọc ghi vào công nợ của hội viên; thu tiền ở hồ sơ hội viên.':
+    'Pick the member, start and end dates, rent and deposit. Rent and deposit go to the member\'s balance; collect payment from the member record.',
+  'Trả tủ': 'Return a locker',
+  'Khi hội viên trả chìa, cọc được ghi có lại cho hội viên. Mất chìa, hư tủ thì chọn giữ cọc và ghi lý do.':
+    'When the member returns the key, the deposit is credited back. For a lost key or damage, keep the deposit and give a reason.',
+  // Tour: Bán kèm, Thu chi, Tiền công
+  'Thu chi và kiểm két': 'Cash book and till count',
+  'Thu chi': 'Cash book',
+  'Sổ quỹ tiền mặt theo ngày, phiếu thu chi khác, kiểm két cuối ngày.': 'Daily cash book, other income and expenses, end-of-day till count.',
+  'Sổ quỹ tiền mặt': 'Cash book',
+  'Chọn ngày': 'Pick a day',
+  'Mặc định là hôm nay. Chọn ngày khác để xem lại sổ quỹ và phiếu thu chi của ngày đó.':
+    'Today by default. Pick another day to review its cash book and entries.',
+  'Phiếu thu, phiếu chi khác': 'Other income and expenses',
+  'Ghi các khoản ngoài gói tập: mặt bằng, điện nước, thiết bị và bảo trì, marketing, ứng lương. Chọn nhóm có sẵn hoặc gõ nhóm khác.':
+    'Record anything besides memberships: rent, utilities, equipment and maintenance, marketing, salary advances. Pick a preset group or type your own.',
+  'Kiểm két cuối ngày': 'End-of-day till count',
+  'Đếm tiền mặt thật trong két và nhập vào, phần mềm báo khớp, thừa hay thiếu so với sổ. Số đếm được là tồn đầu của ngày hôm sau.':
+    'Count the actual cash in the till and enter it; the software shows whether it matches, is over or short against the book. The counted amount becomes the next day\'s opening balance.',
+  'Phiếu thu chi trong ngày': 'Today\'s entries',
+  'Các phiếu đã ghi trong ngày, có người ghi và cách trả. Ghi nhầm thì xóa và ghi lại.':
+    'Entries recorded for the day, with who recorded them and the payment method. Delete and re-enter a mistake.',
+  'Tiền mặt của phiếu thu gói tập, phiếu hoàn và bán kèm tại quầy tự vào sổ. Tồn đầu lấy từ lần kiểm két trước, cộng thu, trừ chi ra tồn cuối dự kiến. Dòng dưới cùng là tiền chuyển khoản trong ngày để đối chiếu sao kê.':
+    'Cash from membership receipts, refunds and counter sales is recorded automatically. Opening balance comes from the last till count; add income, subtract expenses to get the expected closing balance. The bottom line shows the day\'s transfers to match against your bank statement.',
+  'Tiền công': 'Staff pay',
+  'Tiền buổi lớp, tiền PT, hoa hồng bán gói, lương cứng, thưởng, phạt, tạm ứng, chốt kỳ.':
+    'Group class pay, PT pay, membership sales commission, base salary, bonuses, penalties, advances, closing a period.',
+  'Tiền công từng người': 'Pay per person',
+  'Còn nhận = tiền buổi lớp + tiền PT + hoa hồng + lương cứng + thưởng − phạt − tạm ứng. Tiền buổi chốt khi điểm danh lớp hoặc xác nhận buổi PT; hoa hồng tính trên doanh số gói đã bán. HLV chỉ thấy dòng của mình.':
+    'Net pay = class pay + PT pay + commission + base salary + bonuses − penalties − advances. Session pay is locked in when a class is marked or a PT session confirmed; commission is based on memberships sold. Trainers only see their own row.',
+  'Chọn kỳ': 'Pick a period',
+  'Chọn tháng này, tháng trước hoặc khoảng ngày tùy ý để xem tiền công.': 'Choose this month, last month or any date range to see pay.',
+  'Điều chỉnh, in, xuất Excel': 'Adjust, print, export',
+  'Quản lý ghi thưởng, phạt, tạm ứng cho từng người. In bảng hoặc tải Excel để trả lương. Cuối kỳ chủ bấm Chốt kỳ: điểm danh lớp, buổi PT, gói bán và các khoản tiền công trong kỳ không sửa được nữa, muốn sửa phải mở chốt có lý do.':
+    'Managers record bonuses, penalties and advances per person. Print the table or download Excel to pay staff. At period end the owner clicks Close period: class attendance, PT sessions, memberships sold and pay items in the period are locked; reopening requires a reason.',
+  'Khoản điều chỉnh trong kỳ': 'Adjustments this period',
+  'Danh sách thưởng, phạt, tạm ứng đã ghi, có ngày và người ghi. Xóa được khi kỳ chưa chốt.':
+    'Bonuses, penalties and advances recorded, with date and who recorded them. Can be deleted while the period is open.',
+  'Bán kèm': 'Retail',
+  'Bán nước, thực phẩm bổ sung, phụ kiện tại quầy; mặt hàng, tồn kho, phiếu bán.':
+    'Sell drinks, supplements and accessories at the counter; products, stock, sales receipts.',
+  'Bán hàng, mặt hàng, phiếu bán': 'Sell, products, receipts',
+  'Bán hàng tại quầy. Mặt hàng: thêm hàng, giá, nhập hoặc chỉnh tồn kho. Phiếu bán: xem lại, hủy phiếu có lý do.':
+    'Sell at the counter. Products: add items and prices, receive or adjust stock. Receipts: review, void with a reason.',
+  'Chọn hàng': 'Pick items',
+  'Lọc theo nhóm rồi bấm vào mặt hàng để thêm vào đơn, bấm thêm lần nữa để tăng số lượng. Mỗi ô hiện giá và tồn kho.':
+    'Filter by group, then click an item to add it; click again to increase the quantity. Each tile shows price and stock.',
+  'Đơn hàng và thu tiền': 'Order and payment',
+  'Chỉnh số lượng, gắn hội viên nếu cần, giảm giá kèm lý do, chọn cách trả rồi bấm Thu tiền. Tiền mặt tự vào sổ quỹ, tồn kho tự trừ.':
+    'Adjust quantities, attach a member if needed, give a discount with a reason, choose the payment method and click Collect. Cash goes to the cash book and stock is deducted automatically.',
   // Tour: Báo cáo
   'Báo cáo': 'Reports',
   'Thực thu, gói bán mới, gia hạn, lượt check-in, công nợ; in và xuất Excel.': 'Collections, new plans sold, renewals, check-ins, balances; print and export to Excel.',
