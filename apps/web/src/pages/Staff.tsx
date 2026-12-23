@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ROLE_LABELS, type BranchDto, type StaffDto, type StaffSalaryDto, type UserDto } from '@gym/shared';
 import { api, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtAgo, fmtVnd, todayIso } from '../lib/format.ts';
+import { fmtDate, fmtAgo, fmtVnd, todayIso } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { Badge, Button, Card, Field, Input, Loading, Modal, PageHeader, Select } from '../components/ui.tsx';
 
@@ -220,7 +220,7 @@ function PersonDialog({ p, onClose }: { p: Person; onClose: () => void }) {
                   <ul className="mt-1 space-y-0.5">
                     {salary.data.history.map((h) => (
                       <li key={h.from}>
-                        {t('Từ {day}: {amount}', { day: h.from, amount: h.amount ? fmtVnd(h.amount) : t('không có') })}
+                        {t('Từ {day}: {amount}', { day: fmtDate(h.from), amount: h.amount ? fmtVnd(h.amount) : t('không có') })}
                         {h.by && <span className="text-slate-400"> · {h.by}</span>}
                       </li>
                     ))}

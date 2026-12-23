@@ -6,7 +6,7 @@ import { Calculator, Minus, Plus, Trash2 } from 'lucide-react';
 import { CASH_CATEGORIES, PAY_METHOD_LABELS, PAY_METHODS, type CashBookDto, type CashKind, type PayMethod } from '@gym/shared';
 import { api, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtDateTime, fmtVnd } from '../lib/format.ts';
+import { fmtDate, fmtDateTime, fmtVnd } from '../lib/format.ts';
 import { toast } from '../lib/store.ts';
 import { Badge, Button, Card, Field, Input, Loading, Modal, PageHeader, cx } from '../components/ui.tsx';
 
@@ -55,7 +55,7 @@ export default function Cash() {
         <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
           <Card tour="cash-book" title={t('Sổ quỹ tiền mặt')}>
             <dl className="space-y-2 text-sm tabular">
-              <Row label={b.openingFrom ? t('Tồn đầu (kiểm két {day})', { day: b.openingFrom }) : t('Tồn đầu')} value={fmtVnd(b.opening)} />
+              <Row label={b.openingFrom ? t('Tồn đầu (kiểm két {day})', { day: fmtDate(b.openingFrom) }) : t('Tồn đầu')} value={fmtVnd(b.opening)} />
               <Row label={t('Thu tiền mặt (đã trừ hoàn)')} value={`${b.feeCash < 0 ? '−' : '+'}${fmtVnd(Math.abs(b.feeCash))}`} />
               <Row label={t('Bán kèm tiền mặt')} value={`+${fmtVnd(b.saleCash)}`} />
               <Row label={t('Thu khác (tiền mặt)')} value={`+${fmtVnd(b.cashIn)}`} />
@@ -224,7 +224,7 @@ function CountDialog({ b, onClose, onSaved }: { b: CashBookDto; onClose: () => v
     <Modal
       open
       onClose={onClose}
-      title={t('Kiểm két ngày {day}', { day: b.day })}
+      title={t('Kiểm két ngày {day}', { day: fmtDate(b.day) })}
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>

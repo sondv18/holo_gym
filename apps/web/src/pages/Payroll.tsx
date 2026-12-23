@@ -7,7 +7,7 @@ import { Download, Lock, Plus, Printer, Trash2, Unlock } from 'lucide-react';
 import { PAYROLL_KIND_LABELS, PAYROLL_KINDS, type PayrollDto, type PayrollKind, type PayrollPeriodDto, type StaffDto } from '@gym/shared';
 import { api, download, errMsg } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtDateTime, fmtVnd, todayIso } from '../lib/format.ts';
+import { fmtDate, fmtDateTime, fmtVnd, todayIso } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { PeriodPicker, monthPeriod, type Period } from '../components/PeriodPicker.tsx';
 import { Badge, Button, Card, Empty, Field, Input, Loading, Modal, PageHeader, Select, cx } from '../components/ui.tsx';
@@ -37,7 +37,7 @@ export default function Payroll() {
   const refresh = () => void qc.invalidateQueries({ queryKey: ['payroll'] });
 
   const close = async () => {
-    if (!confirm(t('Chốt kỳ lương {from} đến {to}? Sau khi chốt, điểm danh lớp, buổi PT, gói bán và khoản tiền công trong kỳ không sửa được nữa.', { from: p.from, to: p.to }))) return;
+    if (!confirm(t('Chốt kỳ lương {from} đến {to}? Sau khi chốt, điểm danh lớp, buổi PT, gói bán và khoản tiền công trong kỳ không sửa được nữa.', { from: fmtDate(p.from), to: fmtDate(p.to) }))) return;
     try {
       await api.post('/payroll/periods', p);
       toast(t('Đã chốt kỳ lương'));
@@ -86,7 +86,7 @@ export default function Payroll() {
         <PeriodPicker value={p} onChange={setP} />
       </div>
       <div className="mb-3 hidden text-sm print:block">
-        {t('Kỳ')} {p.from} → {p.to}
+        {t('Kỳ')} {fmtDate(p.from)} → {fmtDate(p.to)}
       </div>
       {q.error ? (
         <Card tour="payroll-table">
@@ -99,7 +99,7 @@ export default function Payroll() {
           {d.closed.map((c) => (
             <div key={c.id} className="mb-3 flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
               <Lock size={16} />
-              {t('Kỳ {from} đến {to} đã chốt bởi {by} lúc {at}.', { from: c.from, to: c.to, by: c.closedBy ?? '', at: fmtDateTime(c.closedAt) })}
+              {t('Kỳ {from} đến {to} đã chốt bởi {by} lúc {at}.', { from: fmtDate(c.from), to: fmtDate(c.to), by: c.closedBy ?? '', at: fmtDateTime(c.closedAt) })}
               {can('payroll.close') && (
                 <Button size="xs" variant="outline" className="ml-auto print:hidden" onClick={() => setReopen(c)}>
                   <Unlock size={14} /> {t('Mở chốt')}
@@ -158,7 +158,7 @@ export default function Payroll() {
                 <tbody className="divide-y divide-slate-100">
                   {d.items.map((i) => (
                     <tr key={i.id}>
-                      <td className="whitespace-nowrap py-1.5 pr-3 text-slate-500">{i.day}</td>
+                      <td className="whitespace-nowrap py-1.5 pr-3 text-slate-500">{fmtDate(i.day)}</td>
                       <td className="pr-3 font-medium">{i.staffName}</td>
                       <td className="pr-3">
                         <Badge color={i.kind === 'penalty' || i.kind === 'advance' ? 'red' : 'emerald'}>{t(PAYROLL_KIND_LABELS[i.kind])}</Badge>
@@ -283,7 +283,7 @@ function ReopenDialog({ c, onClose, onSaved }: { c: PayrollPeriodDto; onClose: (
     <Modal
       open
       onClose={onClose}
-      title={t('Mở chốt kỳ {from} đến {to}', { from: c.from, to: c.to })}
+      title={t('Mở chốt kỳ {from} đến {to}', { from: fmtDate(c.from), to: fmtDate(c.to) })}
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
