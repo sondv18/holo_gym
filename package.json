@@ -1,6 +1,6 @@
 {
   "name": "holo-gym",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": true,
   "type": "module",
   "description": "HOLO Gym - quản lý phòng gym, yoga, fitness: hội viên, gói tập, check-in, lớp nhóm, PT, bán kèm, tủ đồ, tiền công HLV; chạy trên máy hoặc trên VPS",
